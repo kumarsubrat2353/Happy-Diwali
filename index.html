@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Dancing+Script:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #FFD700; /* Gold */
+            --secondary-gold: #DAA520; /* Goldenrod */
+            --deep-orange: #d44900; /* Deep Orange */
+            --light-cream: #fffaf0; /* Floral White */
+            --dark-text: #333; /* Dark Grey */
+            --soft-grey: #6a6a6a; /* Medium Grey */
+            --whatsapp-green: #25D366; /* WhatsApp Green */
+            --whatsapp-green-hover: #1DA851; /* Darker WhatsApp Green */
+            --background-start: #fde9c4; /* Lighter Golden */
+            --background-end: #fad489; /* Darker Golden */
+            --firework-sparkle: #ffffff; /* White sparkle for fireworks */
+            --ad-height: 60px; /* Define ad height here for easy adjustment */
+        }
+
+        body {
+            font-family: 'Merriweather', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* justify-content: space-between; */ /* Removed as content and fixed footer needs different approach */
+            min-height: 100vh; /* Ensure body takes full viewport height */
+            height: 100vh; /* Explicitly set height to prevent scroll */
+            margin: 0;
+            background: linear-gradient(to bottom, var(--background-start), var(--background-end));
+            color: var(--dark-text);
+            text-align: center;
+            padding: 20px 0;
+            overflow: hidden; /* Prevent ALL scrolling */
+            position: relative;
+        }
+
+        /* Decorative border pattern for body */
+        body::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background-repeat: repeat-x;
+            background-size: auto 100%;
+            z-index: 1;
+            pointer-events: none;
+            top: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30" preserveAspectRatio="none"><polygon points="0,0 25,30 50,0 75,30 100,0" fill="%23FFD700" stroke="%23DAA520" stroke-width="1.5"/></svg>'); /* Simple golden border */
+        }
+
+        /* The bottom border will now be handled by the ad-footer itself if needed, or can be adjusted */
+        /* body::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background-repeat: repeat-x;
+            background-size: auto 100%;
+            z-index: 1;
+            pointer-events: none;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30" preserveAspectRatio="none"><polygon points="0,30 25,0 50,30 75,0 100,30" fill="%23FFD700" stroke="%23DAA520" stroke-width="1.5"/></svg>');
+        } */
+
+
+        /* Fixed Top Ad Container */
+        .ad-container-top {
+            width: 100%;
+            max-width: 468px; /* Standard banner size */
+            margin: 0 auto; /* Centered */
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 5px;
+            border-radius: 0 0 8px 8px; /* Rounded bottom corners only */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+            position: fixed; /* Fixed at the top */
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Main content container */
+        .container {
+            background-color: rgba(255, 255, 255, 0.98);
+            padding: 45px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3), 0 0 40px var(--primary-gold), inset 0 0 20px rgba(255, 255, 255, 0.8);
+            max-width: 650px;
+            width: 90%;
+            border: 5px solid var(--primary-gold);
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease-in-out;
+            margin-top: 80px; /* Space for the fixed top ad and some padding */
+            margin-bottom: calc(var(--ad-height) + 20px); /* Space for the fixed bottom ad + some margin */
+            flex-shrink: 0; /* Prevent container from shrinking */
+            overflow-y: auto; /* Allow content inside the container to scroll if it overflows */
+            max-height: calc(100vh - 80px - var(--ad-height) - 40px); /* Max height to fit everything, 40px for top/bottom body padding */
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 50px var(--secondary-gold), inset 0 0 25px rgba(255, 255, 255, 0.9);
+        }
+
+        img {
+            max-width: 80%;
+            height: auto;
+            border-radius: 20px;
+            margin-bottom: 35px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+            border: 4px solid var(--secondary-gold);
+            transition: transform 0.3s ease;
+        }
+
+        img:hover {
+            transform: scale(1.03);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--deep-orange);
+            font-size: 3.8em;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 4px rgba(0, 0, 0, 0.2), 0 0 15px rgba(255, 215, 0, 0.8);
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-family: 'Poppins', sans-serif;
+            color: var(--soft-grey);
+            margin-bottom: 35px;
+            font-size: 1.25em;
+            line-height: 1.7;
+        }
+
+        input[type="text"] {
+            font-family: 'Poppins', sans-serif;
+            width: calc(100% - 28px);
+            padding: 16px;
+            margin-bottom: 25px;
+            border: 2px solid var(--secondary-gold);
+            border-radius: 12px;
+            font-size: 19px;
+            background-color: var(--light-cream);
+            color: var(--dark-text);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--deep-orange);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1), 0 0 8px rgba(212, 73, 0, 0.5);
+            outline: none;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--deep-orange);
+            color: white;
+            padding: 18px 35px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 19px;
+            transition: background-color 0.3s ease, transform 0.2s, box-shadow 0.3s ease;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+            flex-grow: 1;
+            max-width: 240px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        button:hover {
+            background-color: #c73d00;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        #whatsappShareButton {
+            background-color: var(--whatsapp-green);
+        }
+        #whatsappShareButton:hover {
+            background-color: var(--whatsapp-green-hover);
+        }
+
+        #shareLinkContainer {
+            margin-top: 35px;
+            padding: 30px;
+            background-color: #fffde7;
+            border: 2px solid var(--primary-gold);
+            border-radius: 15px;
+            display: none;
+            box-shadow: inset 0 0 12px rgba(255, 215, 0, 0.4);
+            transition: all 0.4s ease-in-out;
+        }
+
+        /* --- Fixed Bottom Ad Container --- */
+        .ad-container-bottom {
+            width: 100%;
+            height: var(--ad-height); /* Explicitly set height */
+            background-color: rgba(255, 255, 255, 0.8);
+            position: fixed; /* Fixed at the bottom */
+            bottom: 0;
+            left: 0;
+            z-index: 100; /* Ensure it's above everything */
+            display: flex; /* Use flex to center ad content */
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.15); /* Shadow for bottom ad */
+            border-radius: 8px 8px 0 0; /* Rounded top corners only */
+        }
+
+        /* --- Fireworks styles START --- */
+        .firework-launcher {
+            position: absolute;
+            width: 8px;
+            height: 60px;
+            background: linear-gradient(to top, var(--primary-gold), transparent);
+            bottom: -10px;
+            transform: translateX(-50%);
+            animation: launch 1.2s ease-out forwards;
+            opacity: 0;
+            z-index: 5;
+            pointer-events: none;
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary-gold);
+        }
+
+        @keyframes launch {
+            0% { transform: translateY(0) translateX(-50%); opacity: 0; }
+            30% { opacity: 1; transform: translateY(-20vh) translateX(-50%); }
+            100% { transform: translateY(-90vh) translateX(-50%); opacity: 0; }
+        }
+
+        .firework-explosion {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: explode 1s ease-out forwards;
+            opacity: 0;
+            z-index: 6;
+            pointer-events: none;
+            box-shadow: 0 0 15px var(--firework-sparkle);
+        }
+
+        @keyframes explode {
+            0% { width: 0; height: 0; opacity: 0; }
+            10% { opacity: 1; }
+            100% { width: 120px; height: 120px; opacity: 0; filter: blur(8px); }
+        }
+        /* --- Fireworks styles END --- */
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px;
+                border-radius: 20px;
+                max-width: 95%;
+                margin-top: 80px; /* Adjust if top ad changes size */
+                margin-bottom: calc(var(--ad-height) + 15px); /* Adjust if bottom ad changes size */
+                max-height: calc(100vh - 80px - var(--ad-height) - 30px); /* Smaller padding */
+            }
+            h1 {
+                font-size: 3em;
+            }
+            p {
+                font-size: 1.1em;
+            }
+            input[type="text"], button {
+                font-size: 17px;
+                padding: 14px;
+            }
+            .button-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+            button {
+                max-width: 100%;
+            }
+            .ad-container-top, .ad-container-bottom {
+                max-width: 100%; /* Ads take full width on small screens */
+            }
+            body::before {
+                height: 20px;
+                background-size: auto 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+                border-radius: 15px;
+                margin-top: 70px; /* Adjust if top ad changes size */
+                margin-bottom: calc(var(--ad-height) + 10px); /* Adjust if bottom ad changes size */
+                max-height: calc(100vh - 70px - var(--ad-height) - 20px); /* Smaller padding */
+            }
+            h1 {
+                font-size: 2.2em;
+                margin-bottom: 20px;
+            }
+            p {
+                font-size: 1em;
+                margin-bottom: 25px;
+            }
+            input[type="text"], button {
+                font-size: 15px;
+                padding: 10px;
+            }
+            img {
+                margin-bottom: 25px;
+            }
+            .button-group {
+                gap: 10px;
+            }
+            body::before {
+                height: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Top Ad Slot -->
+    <div class="ad-container-top">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : 'cdb0dffe099cd59f804fc6d8ae21b508',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/cdb0dffe099cd59f804fc6d8ae21b508/invoke.js"></script>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="container">
+        <img id="laxmiGif" src="Laxmi.gif" alt="Laxmi Mata GIF">
+        
+        <h1 id="greetingMessage"></h1>
+
+        <div id="initialInput">
+            <p>अपनी शुभकामना भेजने के लिए, कृपया अपना शुभ नाम दर्ज करें:</p>
+            <input type="text" id="userName" placeholder="आपका नाम">
+            <div class="button-group">
+                <button id="generateAndShareButton" onclick="generateAndShare()">WhatsApp पर शुभकामना भेजें</button>
+            </div>
+        </div>
+
+        <div id="shareLinkContainer" style="display: none;"> 
+            <p>आपका शुभकामना लिंक बन गया है!</p>
+            <input type="text" id="shareLinkInput" readonly>
+        </div>
+    </div>
+
+    <!-- Fixed Bottom Ad Slot -->
+    <div class="ad-container-bottom">
+        <!-- Your provided ad code -->
+        <script type="text/javascript">
+            atOptions = {
+                'key' : 'a1810a25c3b2aa130db054352fed238f',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/a1810a25c3b2aa130db054352fed238f/invoke.js"></script>
+    </div>
+
+    <script>
+        let generatedShareLink = '';
+        const fireworkColors = [
+            '#FF4500', '#FFD700', '#00FF7F', '#1E90FF', '#FF69B4', '#DAA520', '#EE82EE', '#ADFF2F',
+            '#FFA07A', '#F0E68C', '#ADD8E6', '#98FB98', '#DDA0DD', '#FFE4B5'
+        ];
+
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('from');
+            const greetingMessage = document.getElementById('greetingMessage');
+            const initialInput = document.getElementById('initialInput');
+            const laxmiGif = document.getElementById('laxmiGif');
+            const shareLinkContainer = document.getElementById('shareLinkContainer');
+
+            if (senderName) {
+                greetingMessage.innerHTML = `आपको दीपावली की हार्दिक शुभकामनाएँ! ✨ ${senderName} की ओर से`;
+                initialInput.style.display = 'none';
+                shareLinkContainer.style.display = 'none';
+                laxmiGif.style.display = 'block';
+                createFireworksSequence();
+            } else {
+                greetingMessage.innerHTML = 'आपको और आपके परिवार को दीपावली की हार्दिक शुभकामनाएँ! ✨';
+                initialInput.style.display = 'block';
+                shareLinkContainer.style.display = 'none';
+                laxmiGif.style.display = 'block';
+                createFireworksSequence();
+            }
+        });
+
+        function generateAndShare() {
+            const userName = document.getElementById('userName').value.trim();
+            if (userName) {
+                const baseUrl = window.location.origin + window.location.pathname;
+                generatedShareLink = `${baseUrl}?from=${encodeURIComponent(userName)}`;
+                
+                document.getElementById('greetingMessage').innerHTML = `आपको दीपावली की हार्दिक शुभकामनाएँ! ✨ ${userName} की ओर से`;
+                document.getElementById('initialInput').style.display = 'none';
+                
+                const shareLinkInput = document.getElementById('shareLinkInput');
+                shareLinkInput.value = generatedShareLink;
+
+                shareOnWhatsApp(userName); 
+
+                createFireworksSequence();
+            } else {
+                alert('कृपया अपना शुभ नाम दर्ज करें!');
+            }
+        }
+
+        function shareOnWhatsApp(userName) {
+            if (generatedShareLink) {
+                const message = `आपको और आपके परिवार को दीपावली की हार्दिक शुभकामनाएँ! ✨ ${userName} की ओर से एक खास दिवाली संदेश देखने के लिए इस लिंक पर क्लिक करें: ${generatedShareLink}`;
+                
+                window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
+            } else {
+                alert('शुभकामना लिंक बनाने में त्रुटि हुई।');
+            }
+        }
+
+        // --- Animated Fireworks Logic ---
+        function createSingleFirework(left, delay) {
+            const launcher = document.createElement('div');
+            launcher.classList.add('firework-launcher');
+            launcher.style.left = `${left}vw`;
+            launcher.style.animationDelay = `${delay}s`;
+            document.body.appendChild(launcher);
+
+            launcher.addEventListener('animationend', () => {
+                launcher.remove();
+
+                const explosion = document.createElement('div');
+                explosion.classList.add('firework-explosion');
+                explosion.style.left = `${left}vw`;
+                explosion.style.top = `${Math.random() * 50 + 10}vh`;
+                
+                const randomColor = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+                explosion.style.background = `radial-gradient(var(--firework-sparkle), ${randomColor}, transparent 80%)`;
+
+                document.body.appendChild(explosion);
+
+                explosion.addEventListener('animationend', () => {
+                    explosion.remove();
+                });
+            });
+        }
+
+        function createFireworksSequence() {
+            document.querySelectorAll('.firework-launcher, .firework-explosion').forEach(el => el.remove());
+
+            const numFireworks = 12;
+            for (let i = 0; i < numFireworks; i++) {
+                const randomLeft = Math.random() * 90 + 5;
+                const randomDelay = i * 0.5 + Math.random() * 0.3;
+                createSingleFirework(randomLeft, randomDelay);
+            }
+        }
+    </script>
+</body>
+</html>
